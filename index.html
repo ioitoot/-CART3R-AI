@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CART3R AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:white;font-family:Arial}
+header{padding:22px;background:#111827;border-bottom:1px solid #26334a;text-align:center}
+h1{color:#00e5ff;letter-spacing:2px}
+main{max-width:850px;margin:35px auto;padding:15px}
+.panel{background:#111827;border:1px solid #26334a;border-radius:18px;padding:20px;margin-bottom:20px}
+button{background:#00cfe8;color:#00131a;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;cursor:pointer}
+input,textarea{width:100%;padding:14px;margin:10px 0;background:#080b12;border:1px solid #34445c;border-radius:10px;color:white}
+#answer{white-space:pre-wrap;line-height:1.8;min-height:80px}
+.small{color:#9caec5;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>CART3R AI</h1>
+<p>مركز الذكاء الاصطناعي الخاص بك</p>
+</header>
+<main>
+<div class="panel">
+<h2>🤖 المساعد الذكي</h2>
+<p class="small">اكتب سؤالك وسنساعدك في التفكير والإجابة.</p>
+<textarea id="question" rows="4" placeholder="اكتب أمرك هنا..."></textarea>
+<button onclick="askAI()">إرسال</button>
+<div id="answer"></div>
+</div>
+<div class="panel">
+<h2>🔐 نظام الدعوات</h2>
+<input id="invite" placeholder="أدخل رمز الدعوة">
+<button onclick="inviteUser()">تحقق من الدعوة</button>
+<p id="inviteResult"></p>
+</div>
+<div class="panel">
+<h2>👑 لوحة التحكم</h2>
+<p>اسم النظام: CART3R AI</p>
+<p>الحالة: يعمل محلياً</p>
+<p class="small">لوحة تجريبية، ولا يوجد اتصال بخادم ذكاء اصطناعي حتى الآن.</p>
+</div>
+</main>
+<script>
+async function askAI(){
+let q=document.getElementById('question').value.trim();
+let a=document.getElementById('answer');
+if(!q){a.textContent='اكتب سؤالك أولاً';return}
+a.textContent='المساعد يحتاج إلى ربط API لتوليد إجابات حقيقية.';
+}
+function inviteUser(){
+let code=document.getElementById('invite').value.trim();
+document.getElementById('inviteResult').textContent=
+code==='CART3R-2027'?'تم قبول الرمز التجريبي':'رمز الدعوة غير صحيح';
+}
+</script>
+</body>
+</html>
